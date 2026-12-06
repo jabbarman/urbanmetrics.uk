@@ -1,5 +1,7 @@
 import type { Feature, FeatureCollection, MultiPolygon, Polygon } from "geojson";
 import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import proj4 from "proj4";
 
 import { midlandsGeographyScope } from "@/server/datasets/geography-scopes";
@@ -165,22 +167,89 @@ function parseLookupCsv(text: string): MidlandsLsoaLookupRow[] {
   return lines.map((line) => Object.fromEntries(headers.map((header, index) => [header, parseCsvLine(line)[index] ?? ""])) as MidlandsLsoaLookupRow);
 }
 
-async function fetchJson<T>(url: string, userAgent: string) {
-  const response = await fetch(url, { headers: { Accept: "application/geo+json, application/json", "User-Agent": userAgent } });
-  if (!response.ok) throw new Error(`Request failed (${response.status}) for ${url}`);
-  return response.json() as Promise<T>;
-}
+class MidlandsReferenceDownloadError extends Error {}
 
-async function fetchText(url: string, userAgent: string) {
-  const response = await fetch(url, { headers: { Accept: "text/csv, text/plain", "User-Agent": userAgent } });
-  if (!response.ok) throw new Error(`Request failed (${response.status}) for ${url}`);
-  return response.text();
+async function fetchReferenceDownload(url: string, accept: string, userAgent: string) {
+  const response = await fetch(url, { headers: { Accept: accept, "User-Agent": userAgent } }).catch((error: unknown) => {
+    throw new MidlandsReferenceDownloadError(`Request failed for ${url}: ${String(error)}`, { cause: error });
+  });
+  if (!response.ok) throw new MidlandsReferenceDownloadError(`Request failed (${response.status}) for ${url}`);
+  return response;
 }
 
 export async function fetchMidlandsLsoaReferenceGeography(userAgent: string) {
+  const [boundaryResponse, lookupResponse] = await Promise.all([
+    fetchReferenceDownload(MIDLANDS_LSOA_BOUNDARY_URL, "application/geo+json, application/json", userAgent),
+    fetchReferenceDownload(MIDLANDS_LSOA_LOOKUP_URL, "text/csv, text/plain", userAgent),
+  ]);
   const [boundaries, lookupCsv] = await Promise.all([
-    fetchJson<FeatureCollection<Polygon | MultiPolygon, LsoaBoundaryProperties>>(MIDLANDS_LSOA_BOUNDARY_URL, userAgent),
-    fetchText(MIDLANDS_LSOA_LOOKUP_URL, userAgent),
+    boundaryResponse.json() as Promise<FeatureCollection<Polygon | MultiPolygon, LsoaBoundaryProperties>>,
+    lookupResponse.text(),
   ]);
   return buildMidlandsLsoaReferenceGeography(boundaries, parseLookupCsv(lookupCsv));
+}
+
+const approvedAreaCount = 6421;
+const approvedAreaIdChecksum = "a15ba5f59b0e637bcae41e1872d5b0f2a0e2ee6cef057f38ec612d621f372818";
+
+function validPosition(position: unknown): boolean {
+  return Array.isArray(position) && position.length >= 2 &&
+    Number.isFinite(position[0]) && Math.abs(position[0]) <= 180 &&
+    Number.isFinite(position[1]) && Math.abs(position[1]) <= 90;
+}
+
+function validPolygon(coordinates: unknown): boolean {
+  return Array.isArray(coordinates) && coordinates.length > 0 && coordinates.every((ring: unknown) =>
+    Array.isArray(ring) && ring.length >= 4 && ring.every(validPosition) &&
+    ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1]);
+}
+
+async function readCachedMidlandsReference(directory: string): Promise<MidlandsLsoaReferenceGeography> {
+  const [lookupText, geojsonText] = await Promise.all([
+    readFile(path.join(directory, "midlands-lsoa-2021.lookup.json"), "utf8"),
+    readFile(path.join(directory, "midlands-lsoa-2021.geojson"), "utf8"),
+  ]);
+  const lookup = JSON.parse(lookupText) as Omit<MidlandsLsoaReferenceGeography, "geojson">;
+  const geojson = JSON.parse(geojsonText) as MidlandsLsoaReferenceGeography["geojson"];
+  const ids = lookup.expectedAreaIds;
+  if (lookup.geographyId !== "midlands-lsoa-2021" || lookup.geographyLabel !== "LSOA 2021" ||
+    lookup.scopeId !== midlandsGeographyScope.id || lookup.boundaryVintage !== "December 2021" ||
+    lookup.sourceUrls?.boundary !== MIDLANDS_LSOA_BOUNDARY_URL || lookup.sourceUrls?.lookup !== MIDLANDS_LSOA_LOOKUP_URL ||
+    lookup.expectedAreaCount !== approvedAreaCount || lookup.areaIdChecksum !== approvedAreaIdChecksum ||
+    !Array.isArray(ids) || ids.length !== approvedAreaCount || new Set(ids).size !== approvedAreaCount ||
+    createHash("sha256").update(ids.join("\n")).digest("hex") !== approvedAreaIdChecksum) {
+    throw new Error("Cached Midlands LSOA lookup does not match the approved geography.");
+  }
+  if (geojson.type !== "FeatureCollection" || !Array.isArray(geojson.features) || geojson.features.length !== approvedAreaCount) {
+    throw new Error("Cached Midlands LSOA boundaries have invalid coverage.");
+  }
+  const remaining = new Set(ids);
+  for (const feature of geojson.features) {
+    const properties = feature?.properties;
+    const geometry = feature?.geometry;
+    if (feature?.type !== "Feature" || !properties || !remaining.delete(properties.areaId) ||
+      !midlandsGeographyScope.regionCodes.includes(properties.regionCode as never) ||
+      !properties.areaName || !properties.localAuthorityCode || !properties.localAuthorityName || !properties.regionName ||
+      !validPosition([properties.centroid?.lon, properties.centroid?.lat]) ||
+      !(geometry?.type === "Polygon" ? validPolygon(geometry.coordinates) :
+        geometry?.type === "MultiPolygon" && Array.isArray(geometry.coordinates) &&
+        geometry.coordinates.length > 0 && geometry.coordinates.every(validPolygon))) {
+      throw new Error(`Cached Midlands LSOA boundary is invalid or duplicated: ${properties?.areaId ?? "unknown"}.`);
+    }
+  }
+  return { ...lookup, geojson };
+}
+
+export async function fetchMidlandsLsoaReferenceGeographyWithFallback(userAgent: string, cacheDirectory: string) {
+  try {
+    return { reference: await fetchMidlandsLsoaReferenceGeography(userAgent), fallbackWarning: null };
+  } catch (error) {
+    if (!(error instanceof MidlandsReferenceDownloadError)) throw error;
+    try {
+      const reference = await readCachedMidlandsReference(cacheDirectory);
+      return { reference, fallbackWarning: `Using validated cached Midlands LSOA boundaries and lookup: ${error.message}` };
+    } catch (cacheError) {
+      throw new Error(`${error.message}; Midlands LSOA cache could not be used: ${String(cacheError)}`, { cause: cacheError });
+    }
+  }
 }

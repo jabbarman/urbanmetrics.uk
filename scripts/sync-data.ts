@@ -14,7 +14,7 @@ import {
 } from "../src/server/datasets/normalization";
 import { fetchSourcePayload, type BcoDatasetMetadata } from "../src/server/datasets/source-adapters";
 import { buildReferenceGeographyLookup, fetchSubIcbReferenceGeography } from "../src/server/datasets/reference-geographies";
-import { fetchMidlandsLsoaReferenceGeography } from "../src/server/datasets/midlands-reference-geography";
+import { fetchMidlandsLsoaReferenceGeographyWithFallback } from "../src/server/datasets/midlands-reference-geography";
 import { fetchMidlandsImdValues } from "../src/server/datasets/midlands-imd";
 import { fetchMidlandsFuelPovertyValues } from "../src/server/datasets/midlands-fuel-poverty";
 import { buildMidlandsFuelPovertyLayer, buildMidlandsImdLayer } from "../src/server/datasets/midlands-generated-layers";
@@ -212,7 +212,9 @@ async function main() {
   await ensureDirectories();
 
   const subIcbReferenceGeography = await fetchSubIcbReferenceGeography();
-  const midlandsLsoaReferenceGeography = await fetchMidlandsLsoaReferenceGeography("urbanmetrics-uk-data-sync/0.1");
+  const { reference: midlandsLsoaReferenceGeography, fallbackWarning: midlandsReferenceWarning } =
+    await fetchMidlandsLsoaReferenceGeographyWithFallback("urbanmetrics-uk-data-sync/0.1", referenceGeographiesDir);
+  if (midlandsReferenceWarning) console.warn(midlandsReferenceWarning);
   const { geojson: midlandsGeojson, ...midlandsLsoaLookup } = midlandsLsoaReferenceGeography;
   const subIcbLookup = buildReferenceGeographyLookup(
     subIcbReferenceGeography.geography.id,
@@ -225,8 +227,10 @@ async function main() {
     writeJson(path.join(referenceGeographiesDir, "sub-icb.lookup.json"), subIcbLookup),
     writeJson(path.join(publicReferenceGeographiesDir, "sub-icb.geojson"), subIcbReferenceGeography.geojson),
     writeJson(path.join(publicReferenceGeographiesDir, "sub-icb.lookup.json"), subIcbLookup),
-    writeJson(path.join(referenceGeographiesDir, "midlands-lsoa-2021.geojson"), midlandsGeojson),
-    writeJson(path.join(referenceGeographiesDir, "midlands-lsoa-2021.lookup.json"), midlandsLsoaLookup),
+    ...(!midlandsReferenceWarning ? [
+      writeJson(path.join(referenceGeographiesDir, "midlands-lsoa-2021.geojson"), midlandsGeojson),
+      writeJson(path.join(referenceGeographiesDir, "midlands-lsoa-2021.lookup.json"), midlandsLsoaLookup),
+    ] : []),
     writeJson(path.join(publicReferenceGeographiesDir, "midlands-lsoa-2021.geojson"), midlandsGeojson),
     writeJson(path.join(publicReferenceGeographiesDir, "midlands-lsoa-2021.lookup.json"), midlandsLsoaLookup),
   ]);
@@ -278,16 +282,11 @@ async function main() {
 
   const generatedLayers: GeneratedLayer[] = [];
   const refreshFailures = new Map<string, string>();
+  const refreshWarnings = new Map<string, string>();
 
   for (const definition of layerDefinitions) {
     try {
       const sourcePayload = await fetchSourcePayload(definition, "urbanmetrics-uk-data-sync/0.1");
-
-      await writeJson(path.join(sourceCacheDir, `${sourcePayload.cacheKey}.json`), {
-        fetchedAt: new Date().toISOString(),
-        metadata: sourcePayload.metadata,
-        records: sourcePayload.records,
-      });
 
       const generated = buildLayer(
         definition,
@@ -295,9 +294,35 @@ async function main() {
         sourcePayload.records,
         sourcePayload.resolvedSource,
       );
+      const layerOutput = path.join(dataGeneratedDir, "layers", `${definition.id}.json`);
+      const fallbackWarning = sourcePayload.resolvedSource?.fallbackWarning;
+      if (fallbackWarning) {
+        const previous = await readFile(layerOutput, "utf8").then(
+          (contents) => JSON.parse(contents) as GeneratedLayer,
+          (error: NodeJS.ErrnoException) => {
+            if (error.code !== "ENOENT") throw error;
+            return null;
+          },
+        );
+        if (previous &&
+          sourceDateSortWeight(previous.layer.source.latestSourceDate) > sourceDateSortWeight(generated.layer.source.latestSourceDate)) {
+          const warning = `Automatic NHS release discovery was blocked. Retained the newer ${previous.layer.source.latestSourceDate} artifact instead of publishing the pinned ${generated.layer.source.latestSourceDate} CSV.`;
+          refreshWarnings.set(definition.id, warning);
+          console.warn(`${definition.id}: ${warning}`);
+          generatedLayers.push(previous);
+          continue;
+        }
+        refreshWarnings.set(definition.id, fallbackWarning);
+        console.warn(`${definition.id}: ${fallbackWarning}`);
+      }
+
+      await writeJson(path.join(sourceCacheDir, `${sourcePayload.cacheKey}.json`), {
+        fetchedAt: new Date().toISOString(),
+        metadata: sourcePayload.metadata,
+        records: sourcePayload.records,
+      });
       generatedLayers.push(generated);
 
-      const layerOutput = path.join(dataGeneratedDir, "layers", `${definition.id}.json`);
       const publicLayerOutput = path.join(publicGeneratedDir, "layers", `${definition.id}.json`);
       await Promise.all([writeJson(layerOutput, generated), writeJson(publicLayerOutput, generated)]);
     } catch (error) {
@@ -320,6 +345,8 @@ async function main() {
     generatedAt: new Date().toISOString(),
     layers: [...generatedLayers, ...midlandsLayers].map((layer) => {
       const refreshFailure = refreshFailures.get(layer.layer.id) ?? midlandsRefreshFailures.get(layer.layer.id);
+      const refreshWarning = refreshWarnings.get(layer.layer.id) ??
+        (layer.layer.compareGroup === "midlands-lsoa-2021" ? midlandsReferenceWarning : null);
       if (refreshFailure) {
         return {
           id: layer.layer.id,
@@ -329,7 +356,7 @@ async function main() {
           latestSourceDate: layer.layer.source.latestSourceDate,
           updateFrequency: layer.layer.source.updateFrequency,
           recordsFetched: layer.layer.source.recordsFetched,
-          message: `Using the last successful artifact because refresh validation failed: ${refreshFailure}`,
+          message: `Using the last successful artifact because refresh validation failed: ${refreshFailure}${refreshWarning ? ` ${refreshWarning}` : ""}`,
         } as const;
       }
 
@@ -337,12 +364,12 @@ async function main() {
       return {
         id: layer.layer.id,
         title: layer.layer.title,
-        status: freshness.status,
+        status: refreshWarning && freshness.status === "ok" ? "warning" : freshness.status,
         dataProcessedAt: layer.layer.source.dataProcessedAt,
         latestSourceDate: layer.layer.source.latestSourceDate,
         updateFrequency: layer.layer.source.updateFrequency,
         recordsFetched: layer.layer.source.recordsFetched,
-        message: freshness.message,
+        message: refreshWarning ? `${freshness.message} ${refreshWarning}` : freshness.message,
       };
     }),
   };

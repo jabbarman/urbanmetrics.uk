@@ -56,7 +56,7 @@ vi.mock("@/server/datasets/reference-geographies", () => ({
   })),
 }));
 
-const layerDefinition: LayerDefinition = {
+const layerDefinition = {
   id: "nhs-talking-therapies-wait-time",
   title: "Talking Therapies Mean Wait",
   shortLabel: "Therapy wait",
@@ -105,11 +105,33 @@ const layerDefinition: LayerDefinition = {
     localAuthorityName: "localAuthorityName",
     localAuthorityCode: "localAuthorityCode",
   },
-};
+} satisfies LayerDefinition;
+
+function withSeries(scenario: string) {
+  return {
+    ...layerDefinition,
+    source: {
+      ...layerDefinition.source,
+      latestPublicationSeriesUrl: `https://example.com/${scenario}/series`,
+      publicationUrl: `https://example.com/${scenario}/pinned`,
+      fileUrl: `https://example.com/${scenario}/pinned.csv`,
+    },
+  };
+}
+
+const csvText = [
+  "REPORTING_PERIOD_END,GROUP_TYPE,ORG_NAME1,MEASURE_ID,MEASURE_VALUE_SUPPRESSED",
+  "2026-09-30,SubICB,NHS Birmingham and Solihull ICB - 15E,M048,61.7",
+  "2026-09-30,SubICB,NHS Birmingham and Solihull ICB - 15E,M053,73",
+].join("\n");
+const seriesMarkup = '<ul data-uipath="ps.series.publications-list.latest"><li><a href="release">Latest</a></li></ul>';
+const releaseFileName = "nhstalkingtherapies_month_oct_2026_activity_performance.csv";
+const releaseMarkup = `<a href="${releaseFileName}">CSV</a>`;
 
 describe("source adapters", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   it("builds normalized records from a CSV download source", async () => {
@@ -138,6 +160,78 @@ describe("source adapters", () => {
       localAuthorityCode: "E38000001",
     });
     expect(payload.metadata.metas.default.title).toBe("Talking Therapies monthly activity and performance");
+  });
+
+  it.each(["series", "release"])(
+    "uses a visible, shared pinned CSV fallback when the %s page returns 403",
+    async (blockedPage) => {
+      const scenario = `403-${blockedPage}`;
+      const wait = withSeries(scenario);
+      const access = { ...wait, source: { ...wait.source, measureId: "M053" } };
+      const fetchMock = vi.fn(async (url: string) => {
+        if (url.endsWith(`/${blockedPage}`)) return new Response(null, { status: 403 });
+        if (url.endsWith("/series")) return new Response(seriesMarkup);
+        if (url === wait.source.fileUrl) return new Response(csvText);
+        throw new Error(`Unexpected fetch: ${url}`);
+      });
+      vi.stubGlobal("fetch", fetchMock);
+
+      const payloads = await Promise.all([wait, access].map((layer) => buildCsvDownloadRecords(layer, "test-agent/1.0")));
+
+      for (const payload of payloads) {
+        expect(payload.resolvedSource).toEqual({
+          fileUrl: wait.source.fileUrl,
+          publicationUrl: wait.source.publicationUrl,
+          fallbackWarning: expect.stringContaining(`Request failed (403) for https://example.com/${scenario}/${blockedPage}`),
+        });
+      }
+      expect(payloads[0].records[0]).toMatchObject({ sourceDate: "2026-09-30", value: 61.7 });
+      expect(payloads[1].records[0]).toMatchObject({ sourceDate: "2026-09-30", value: 73 });
+      expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+        wait.source.latestPublicationSeriesUrl,
+        ...(blockedPage === "release" ? [`https://example.com/${scenario}/release`] : []),
+        wait.source.fileUrl,
+      ]);
+    },
+  );
+
+  it("still prefers the discovered release and does not flag a fallback", async () => {
+    const layer = withSeries("healthy");
+    const fetchMock = vi.fn(async (url: string) => {
+      if (url.endsWith("/series")) return new Response(seriesMarkup);
+      if (url.endsWith("/release")) return new Response(releaseMarkup);
+      if (url.endsWith(releaseFileName)) return new Response(csvText.replaceAll("2026-09-30", "2026-10-31"));
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const payload = await buildCsvDownloadRecords(layer, "test-agent/1.0");
+    expect(payload.resolvedSource).toEqual({
+      publicationUrl: "https://example.com/healthy/release",
+      fileUrl: `https://example.com/healthy/${releaseFileName}`,
+    });
+    expect(payload.records[0].sourceDate).toBe("2026-10-31");
+    expect(fetchMock.mock.calls.map(([url]) => url)).not.toContain(layer.source.fileUrl);
+  });
+
+  it.each([
+    ["500 discovery error", "series", 500, "Request failed (500)"],
+    ["changed release markup", "release", 200, "Could not discover the monthly activity and performance CSV"],
+    ["403 CSV error", releaseFileName, 403, "Request failed (403)"],
+    ["invalid CSV value", releaseFileName, 200, "Expected numeric value"],
+  ] as const)("does not use the pinned file for a %s", async (scenario, failurePage, status, message) => {
+    const layer = withSeries(scenario.replaceAll(" ", "-"));
+    const fetchMock = vi.fn(async (url: string) => {
+      const page = url.split("/").at(-1);
+      if (page === failurePage) {
+        return new Response(status === 200 ? (page === "release" ? "<html />" : csvText.replace("61.7", "invalid")) : null, { status });
+      }
+      if (page === "series") return new Response(seriesMarkup);
+      if (page === "release") return new Response(releaseMarkup);
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(buildCsvDownloadRecords(layer, "test-agent/1.0")).rejects.toThrow(message);
+    expect(fetchMock.mock.calls.map(([url]) => url)).not.toContain(layer.source.fileUrl);
   });
 
   it("discovers the latest published Talking Therapies activity file", () => {

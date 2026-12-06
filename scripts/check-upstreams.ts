@@ -46,6 +46,9 @@ async function main() {
   for (const definition of layerDefinitions) {
     try {
       const sourcePayload = await fetchSourcePayload(definition, "urbanmetrics-uk-monitor/0.1");
+      if (sourcePayload.resolvedSource?.fallbackWarning) {
+        failures.push(formatFailure(definition.id, "request", sourcePayload.resolvedSource.fallbackWarning));
+      }
       const expectedAreaIds =
         expectedAreaIdsByCompareGroup[definition.compareGroup as keyof typeof expectedAreaIdsByCompareGroup];
       const records = selectLatestRecordsByArea(sourcePayload.records, definition, expectedAreaIds);

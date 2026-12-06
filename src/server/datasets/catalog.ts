@@ -3,6 +3,12 @@ import type { LayerDefinition } from "@/server/datasets/types";
 const API_BASE = "https://www.cityobservatory.birmingham.gov.uk/api/explore/v2.1/catalog/datasets";
 const DATASET_BASE = "https://www.cityobservatory.birmingham.gov.uk/explore/dataset";
 
+const talkingTherapiesSeriesUrl =
+  "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors";
+const talkingTherapiesPinnedPublicationUrl = `${talkingTherapiesSeriesUrl}/performance-september-2026-and-quarter-2-2026-27-data`;
+const talkingTherapiesPinnedFileUrl =
+  "https://files.digital.nhs.uk/7D/893443/nhstalkingtherapies_month_sep_2026_activity_performance.csv";
+
 function datasetUrls(datasetId: string) {
   return {
     datasetUrl: `${DATASET_BASE}/${datasetId}/`,
@@ -239,11 +245,9 @@ export const layerDefinitions: LayerDefinition[] = [
       kind: "csv_download",
       provider: "NHS England",
       publisher: "NHS England",
-      publicationUrl:
-        "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-may-2026",
-      fileUrl: "https://files.digital.nhs.uk/50/96081C/nhstalkingtherapies_month_may_2026_activity_performance.csv",
-      latestPublicationSeriesUrl:
-        "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      publicationUrl: talkingTherapiesPinnedPublicationUrl,
+      fileUrl: talkingTherapiesPinnedFileUrl,
+      latestPublicationSeriesUrl: talkingTherapiesSeriesUrl,
       fileFormat: "csv",
       datasetTitle: "NHS Talking Therapies monthly activity and performance",
       updateFrequency: "MONTHLY",
@@ -295,11 +299,9 @@ export const layerDefinitions: LayerDefinition[] = [
       kind: "csv_download",
       provider: "NHS England",
       publisher: "NHS England",
-      publicationUrl:
-        "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-may-2026",
-      fileUrl: "https://files.digital.nhs.uk/50/96081C/nhstalkingtherapies_month_may_2026_activity_performance.csv",
-      latestPublicationSeriesUrl:
-        "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      publicationUrl: talkingTherapiesPinnedPublicationUrl,
+      fileUrl: talkingTherapiesPinnedFileUrl,
+      latestPublicationSeriesUrl: talkingTherapiesSeriesUrl,
       fileFormat: "csv",
       datasetTitle: "NHS Talking Therapies monthly activity and performance",
       updateFrequency: "MONTHLY",

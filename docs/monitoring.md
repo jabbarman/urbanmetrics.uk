@@ -98,9 +98,9 @@ For some structurally lagged context layers, the source period is expected to tr
 3. inspect unmatched geography names before relaxing any lookup rules
 4. keep the previous artifact live until the join path is corrected
 
-For Midlands LSOA context, verify the ONS boundary and lookup still produce the same approved two-region code set, then verify each official source has exactly one valid value for every scoped LSOA. Do not fill gaps, join by name, or aggregate values into the existing ward workspace.
+For Midlands LSOA context, verify the ONS boundary and lookup still produce the same approved two-region code set, then verify each official source has exactly one valid value for every scoped LSOA. Do not fill gaps, join by name, or aggregate values into the existing ward workspace. If the boundary or lookup download fails, the refresh can use the committed Midlands boundary and lookup together after validating their approved scope. The refresh reports use of cached geography; the upstream monitor still checks the live ONS inputs and alerts on failure. When intentionally changing the boundary vintage or source URLs, review the approved area checksum and update the committed cache pair together.
 
-For NHS Talking Therapies, also verify that the series page still exposes a latest-publication link and that the resolved publication page still links the monthly `activity_performance.csv` asset. Do not silently fall back to the pinned month when discovery markup changes.
+For NHS Talking Therapies, also verify that the series page still exposes a latest-publication link and that the resolved publication page still links the monthly `activity_performance.csv` asset. If the series or publication request returns HTTP 403, refresh attempts the pinned official September 2026 CSV and runs the normal measure, geography, and freshness checks. It reports the fallback and keeps any already-published newer month. The upstream monitor still alerts on HTTP 403. A changed link or markup, a CSV failure, or a data validation failure does not trigger the pinned CSV fallback.
 
 ### Stale data
 
