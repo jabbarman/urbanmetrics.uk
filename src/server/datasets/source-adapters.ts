@@ -22,16 +22,20 @@ export type SourcePayload = {
   cacheKey: string;
   metadata: BcoDatasetMetadata;
   records: RawRecord[];
-  resolvedSource?: {
-    publicationUrl: string;
-    fileUrl: string;
-  };
+  resolvedSource?: ResolvedCsvSource;
 };
 
 type ResolvedCsvSource = {
   publicationUrl: string;
   fileUrl: string;
+  fallbackWarning?: string;
 };
+
+class HtmlRequestError extends Error {
+  constructor(url: string, readonly status: number) {
+    super(`Request failed (${status}) for ${url}`);
+  }
+}
 
 function parseCsvLine(line: string) {
   const values: string[] = [];
@@ -123,7 +127,7 @@ async function fetchHtml(url: string, userAgent: string) {
   });
 
   if (!response.ok) {
-    throw new Error(`Request failed (${response.status}) for ${url}`);
+    throw new HtmlRequestError(url, response.status);
   }
 
   return response.text();
@@ -162,28 +166,39 @@ async function resolveCsvSource(definition: LayerDefinition, userAgent: string):
   }
   const seriesUrl = source.latestPublicationSeriesUrl;
 
-  const cached = resolvedCsvSourceCache.get(seriesUrl);
-  if (cached) {
-    return cached;
+  let request = resolvedCsvSourceCache.get(seriesUrl);
+  if (!request) {
+    request = (async () => {
+      const seriesHtml = await fetchHtml(seriesUrl, userAgent);
+      const latestPublicationMatch = seriesHtml.match(
+        /data-uipath="ps\.series\.publications-list\.latest"[\s\S]*?<a\s+href="([^"]+)"/i,
+      );
+      if (!latestPublicationMatch) {
+        throw new Error(
+          `Could not discover the latest published Talking Therapies release from ${seriesUrl}`,
+        );
+      }
+
+      const publicationUrl = new URL(latestPublicationMatch[1], seriesUrl).toString();
+      const publicationHtml = await fetchHtml(publicationUrl, userAgent);
+      return discoverLatestTalkingTherapiesUrls(seriesUrl, seriesHtml, publicationHtml);
+    })();
+    resolvedCsvSourceCache.set(seriesUrl, request);
   }
 
-  const request = (async () => {
-    const seriesHtml = await fetchHtml(seriesUrl, userAgent);
-    const latestPublicationMatch = seriesHtml.match(
-      /data-uipath="ps\.series\.publications-list\.latest"[\s\S]*?<a\s+href="([^"]+)"/i,
-    );
-    if (!latestPublicationMatch) {
-      throw new Error(
-        `Could not discover the latest published Talking Therapies release from ${seriesUrl}`,
-      );
+  try {
+    return await request;
+  } catch (error) {
+    if (!(error instanceof HtmlRequestError) || error.status !== 403) {
+      throw error;
     }
 
-    const publicationUrl = new URL(latestPublicationMatch[1], seriesUrl).toString();
-    const publicationHtml = await fetchHtml(publicationUrl, userAgent);
-    return discoverLatestTalkingTherapiesUrls(seriesUrl, seriesHtml, publicationHtml);
-  })();
-  resolvedCsvSourceCache.set(seriesUrl, request);
-  return request;
+    return {
+      publicationUrl: source.publicationUrl,
+      fileUrl: source.fileUrl,
+      fallbackWarning: `Automatic NHS release discovery was blocked; using the pinned official CSV. ${error.message}`,
+    };
+  }
 }
 
 export async function buildCsvDownloadRecords(definition: LayerDefinition, userAgent: string): Promise<SourcePayload> {
