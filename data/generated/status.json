@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-10T13:21:43.237Z",
+  "generatedAt": "2026-12-07T16:47:05.360Z",
   "layers": [
     {
       "id": "uc-in-work-rate",
@@ -9,7 +9,7 @@
       "latestSourceDate": "2026-02",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 192,
-      "message": "Using the last successful artifact because refresh validation failed: uc-in-work-rate: no complete source period was found; latest observed period '2026-02' is incomplete."
+      "message": "Using the last successful artifact because refresh validation failed: uc-in-work-rate: no complete source period was found; latest observed period '2026-07' is incomplete."
     },
     {
       "id": "imd-employment-score",
@@ -54,42 +54,42 @@
     {
       "id": "nhs-talking-therapies-wait-time",
       "title": "Talking Therapies Mean Wait",
-      "status": "stale",
-      "dataProcessedAt": "2026-10-05T17:02:58.477Z",
-      "latestSourceDate": "2026-07-31",
+      "status": "warning",
+      "dataProcessedAt": "2026-12-07T16:47:03.417Z",
+      "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
-      "message": "Using the last successful artifact because refresh validation failed: Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors"
+      "message": "Latest source period is within 90 days. Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors"
     },
     {
       "id": "nhs-talking-therapies-six-week-access",
       "title": "Talking Therapies Access Within 6 Weeks",
-      "status": "stale",
-      "dataProcessedAt": "2026-10-05T17:03:23.076Z",
-      "latestSourceDate": "2026-07-31",
+      "status": "warning",
+      "dataProcessedAt": "2026-12-07T16:47:05.342Z",
+      "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
-      "message": "Using the last successful artifact because refresh validation failed: Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors"
+      "message": "Latest source period is within 90 days. Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors"
     },
     {
       "id": "midlands-imd-2025",
       "title": "IMD 2025 Overall Deprivation",
       "status": "warning",
-      "dataProcessedAt": "2026-11-10T13:21:09.253Z",
+      "dataProcessedAt": "2026-12-07T16:46:24.456Z",
       "latestSourceDate": "2025-10-30",
       "updateFrequency": "IRREGULAR",
       "recordsFetched": 6421,
-      "message": "Reference dataset; freshness tracked for visibility only."
+      "message": "Reference dataset; freshness tracked for visibility only. Using validated cached Midlands LSOA boundaries and lookup: Request failed (403) for https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/68515293204e43ca8ab56fa13ae8a547/geojson?layers=0"
     },
     {
       "id": "midlands-fuel-poverty-2024",
       "title": "Households In Fuel Poverty",
       "status": "stale",
-      "dataProcessedAt": "2026-11-10T13:21:12.027Z",
+      "dataProcessedAt": "2026-12-07T16:46:26.156Z",
       "latestSourceDate": "2024-03-31",
       "updateFrequency": "ANNUAL",
       "recordsFetched": 6421,
-      "message": "Latest source period exceeded 450 days (954 days observed)."
+      "message": "Latest source period exceeded 450 days (981 days observed). Using validated cached Midlands LSOA boundaries and lookup: Request failed (403) for https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/68515293204e43ca8ab56fa13ae8a547/geojson?layers=0"
     }
   ]
 }

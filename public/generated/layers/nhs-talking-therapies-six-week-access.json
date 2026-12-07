@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-05T17:03:24.019Z",
+  "generatedAt": "2026-12-07T16:47:05.342Z",
   "layer": {
     "id": "nhs-talking-therapies-six-week-access",
     "title": "Talking Therapies Access Within 6 Weeks",
@@ -29,17 +29,17 @@
       "#185138"
     ],
     "legendBreaks": [
-      40,
-      45,
-      67,
-      88
+      41,
+      43,
+      59,
+      74
     ],
     "source": {
       "kind": "csv_download",
       "provider": "NHS England",
       "publisher": "NHS England",
-      "publicationUrl": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-july-2026",
-      "fileUrl": "https://files.digital.nhs.uk/4D/E4A025/nhstalkingtherapies_month_jul_2026_activity_performance.csv",
+      "publicationUrl": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-september-2026-and-quarter-2-2026-27-data",
+      "fileUrl": "https://files.digital.nhs.uk/7D/893443/nhstalkingtherapies_month_sep_2026_activity_performance.csv",
       "latestPublicationSeriesUrl": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
       "fileFormat": "csv",
       "datasetTitle": "NHS Talking Therapies monthly activity and performance",
@@ -57,16 +57,17 @@
       "measureId": "M053",
       "licence": "Open Government Licence v3.0 unless stated otherwise by the publisher",
       "caveat": "This percentage is based on referrals completing a course of treatment in the month. It is a service-access performance indicator, not a population coverage rate.",
-      "dataProcessedAt": "2026-10-05T17:03:23.076Z",
+      "fallbackWarning": "Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataProcessedAt": "2026-12-07T16:47:05.342Z",
       "recordsFetched": 11,
-      "latestSourceDate": "2026-07-31",
-      "fetchedAt": "2026-10-05T17:03:24.086Z"
+      "latestSourceDate": "2026-09-30",
+      "fetchedAt": "2026-12-07T16:47:05.342Z"
     },
     "summary": {
-      "min": 26,
+      "min": 28,
       "max": 98,
-      "mean": 60.36363636363637,
-      "median": 57,
+      "mean": 58.63636363636363,
+      "median": 58,
       "topAreas": [
         {
           "areaId": "E38000251",
@@ -74,14 +75,9 @@
           "value": 98
         },
         {
-          "areaId": "E38000258",
-          "areaName": "NHS Birmingham and Solihull ICB - 15E",
-          "value": 89
-        },
-        {
           "areaId": "E38000236",
           "areaName": "NHS Herefordshire and Worcestershire ICB - 18C",
-          "value": 88
+          "value": 89
         },
         {
           "areaId": "E38000126",
@@ -89,26 +85,31 @@
           "value": 74
         },
         {
+          "areaId": "E38000258",
+          "areaName": "NHS Birmingham and Solihull ICB - 15E",
+          "value": 73
+        },
+        {
           "areaId": "E38000175",
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05W",
-          "value": 67
+          "value": 59
         }
       ],
       "bottomAreas": [
         {
           "areaId": "E38000257",
           "areaName": "NHS Shropshire, Telford and Wrekin ICB - M2L0M",
-          "value": 26
-        },
-        {
-          "areaId": "E38000173",
-          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05V",
-          "value": 39
+          "value": 28
         },
         {
           "areaId": "E38000028",
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 04Y",
-          "value": 40
+          "value": 41
+        },
+        {
+          "areaId": "E38000053",
+          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05D",
+          "value": 41
         },
         {
           "areaId": "E38000153",
@@ -116,9 +117,9 @@
           "value": 41
         },
         {
-          "areaId": "E38000053",
-          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05D",
-          "value": 45
+          "areaId": "E38000173",
+          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05V",
+          "value": 43
         }
       ]
     }
@@ -420,10 +421,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 04Y",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000028",
-          "value": 40,
-          "formattedValue": "40.0%",
+          "value": 41,
+          "formattedValue": "41.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.980849,
             "lat": 52.70102
@@ -1224,10 +1225,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05D",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000053",
-          "value": 45,
-          "formattedValue": "45.0%",
+          "value": 41,
+          "formattedValue": "41.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.81463,
             "lat": 52.79248
@@ -2163,7 +2164,7 @@
           "value": 74,
           "formattedValue": "74.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.934273,
             "lat": 53.05054
@@ -3021,7 +3022,7 @@
           "value": 41,
           "formattedValue": "41.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.792866,
             "lat": 52.66255
@@ -3610,10 +3611,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05V",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000173",
-          "value": 39,
-          "formattedValue": "39.0%",
+          "value": 43,
+          "formattedValue": "43.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.174707,
             "lat": 52.78952
@@ -3954,10 +3955,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05W",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000175",
-          "value": 67,
-          "formattedValue": "67.0%",
+          "value": 59,
+          "formattedValue": "59.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.123559,
             "lat": 52.99023
@@ -5774,10 +5775,10 @@
           "areaName": "NHS Herefordshire and Worcestershire ICB - 18C",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000236",
-          "value": 88,
-          "formattedValue": "88.0%",
+          "value": 89,
+          "formattedValue": "89.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.519861,
             "lat": 52.14058
@@ -6921,7 +6922,7 @@
           "value": 98,
           "formattedValue": "98.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.5676,
             "lat": 52.29787
@@ -8542,10 +8543,10 @@
           "areaName": "NHS Shropshire, Telford and Wrekin ICB - M2L0M",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000257",
-          "value": 26,
-          "formattedValue": "26.0%",
+          "value": 28,
+          "formattedValue": "28.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.736687,
             "lat": 52.62212
@@ -9090,10 +9091,10 @@
           "areaName": "NHS Birmingham and Solihull ICB - 15E",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000258",
-          "value": 89,
-          "formattedValue": "89.0%",
+          "value": 73,
+          "formattedValue": "73.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.813065,
             "lat": 52.48521
@@ -9586,10 +9587,10 @@
           "areaName": "NHS Black Country ICB - D2P2L",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000259",
-          "value": 57,
-          "formattedValue": "57.0%",
+          "value": 58,
+          "formattedValue": "58.0%",
           "valueLabel": "6-week access",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.039663,
             "lat": 52.53043

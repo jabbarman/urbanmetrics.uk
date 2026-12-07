@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-10-05T17:02:58.542Z",
+  "generatedAt": "2026-12-07T16:47:03.417Z",
   "layer": {
     "id": "nhs-talking-therapies-wait-time",
     "title": "Talking Therapies Mean Wait",
@@ -29,17 +29,17 @@
       "#224763"
     ],
     "legendBreaks": [
-      19.6,
-      40.8,
-      43,
-      48.7
+      34.8,
+      36,
+      38.3,
+      46.6
     ],
     "source": {
       "kind": "csv_download",
       "provider": "NHS England",
       "publisher": "NHS England",
-      "publicationUrl": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-july-2026",
-      "fileUrl": "https://files.digital.nhs.uk/4D/E4A025/nhstalkingtherapies_month_jul_2026_activity_performance.csv",
+      "publicationUrl": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors/performance-september-2026-and-quarter-2-2026-27-data",
+      "fileUrl": "https://files.digital.nhs.uk/7D/893443/nhstalkingtherapies_month_sep_2026_activity_performance.csv",
       "latestPublicationSeriesUrl": "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
       "fileFormat": "csv",
       "datasetTitle": "NHS Talking Therapies monthly activity and performance",
@@ -57,68 +57,69 @@
       "measureId": "M048",
       "licence": "Open Government Licence v3.0 unless stated otherwise by the publisher",
       "caveat": "This is a mean wait measure at Sub ICB geography, not a person-level guarantee. Local suppression and monthly operational variation can affect interpretation.",
-      "dataProcessedAt": "2026-10-05T17:02:58.477Z",
+      "fallbackWarning": "Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
+      "dataProcessedAt": "2026-12-07T16:47:03.417Z",
       "recordsFetched": 11,
-      "latestSourceDate": "2026-07-31",
-      "fetchedAt": "2026-10-05T17:02:58.542Z"
+      "latestSourceDate": "2026-09-30",
+      "fetchedAt": "2026-12-07T16:47:03.418Z"
     },
     "summary": {
-      "min": 13.2,
-      "max": 85.1,
-      "mean": 40.81818181818182,
-      "median": 40.9,
+      "min": 13.1,
+      "max": 82.9,
+      "mean": 41.345454545454544,
+      "median": 37.9,
       "topAreas": [
         {
           "areaId": "E38000257",
           "areaName": "NHS Shropshire, Telford and Wrekin ICB - M2L0M",
-          "value": 85.1
+          "value": 82.9
         },
         {
-          "areaId": "E38000259",
-          "areaName": "NHS Black Country ICB - D2P2L",
-          "value": 54.1
+          "areaId": "E38000258",
+          "areaName": "NHS Birmingham and Solihull ICB - 15E",
+          "value": 61.7
         },
         {
           "areaId": "E38000175",
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05W",
-          "value": 48.7
+          "value": 46.6
         },
         {
-          "areaId": "E38000153",
-          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05Q",
-          "value": 44.5
+          "areaId": "E38000259",
+          "areaName": "NHS Black Country ICB - D2P2L",
+          "value": 46.4
         },
         {
-          "areaId": "E38000053",
-          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05D",
-          "value": 43
+          "areaId": "E38000126",
+          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05G",
+          "value": 38.3
         }
       ],
       "bottomAreas": [
         {
           "areaId": "E38000251",
           "areaName": "NHS Coventry and Warwickshire ICB - B2M3M",
-          "value": 13.2
-        },
-        {
-          "areaId": "E38000258",
-          "areaName": "NHS Birmingham and Solihull ICB - 15E",
-          "value": 19.3
+          "value": 13.1
         },
         {
           "areaId": "E38000236",
           "areaName": "NHS Herefordshire and Worcestershire ICB - 18C",
-          "value": 19.6
+          "value": 22.2
+        },
+        {
+          "areaId": "E38000053",
+          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05D",
+          "value": 34.8
+        },
+        {
+          "areaId": "E38000173",
+          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05V",
+          "value": 34.9
         },
         {
           "areaId": "E38000028",
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 04Y",
-          "value": 39.8
-        },
-        {
-          "areaId": "E38000126",
-          "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05G",
-          "value": 40.8
+          "value": 36
         }
       ]
     }
@@ -420,10 +421,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 04Y",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000028",
-          "value": 39.8,
-          "formattedValue": "39.8 days",
+          "value": 36,
+          "formattedValue": "36.0 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.980849,
             "lat": 52.70102
@@ -1224,10 +1225,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05D",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000053",
-          "value": 43,
-          "formattedValue": "43.0 days",
+          "value": 34.8,
+          "formattedValue": "34.8 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.81463,
             "lat": 52.79248
@@ -2160,10 +2161,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05G",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000126",
-          "value": 40.8,
-          "formattedValue": "40.8 days",
+          "value": 38.3,
+          "formattedValue": "38.3 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.934273,
             "lat": 53.05054
@@ -3018,10 +3019,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05Q",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000153",
-          "value": 44.5,
-          "formattedValue": "44.5 days",
+          "value": 37.9,
+          "formattedValue": "37.9 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.792866,
             "lat": 52.66255
@@ -3610,10 +3611,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05V",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000173",
-          "value": 40.9,
-          "formattedValue": "40.9 days",
+          "value": 34.9,
+          "formattedValue": "34.9 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.174707,
             "lat": 52.78952
@@ -3954,10 +3955,10 @@
           "areaName": "NHS Staffordshire and Stoke-on-Trent ICB - 05W",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000175",
-          "value": 48.7,
-          "formattedValue": "48.7 days",
+          "value": 46.6,
+          "formattedValue": "46.6 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.123559,
             "lat": 52.99023
@@ -5774,10 +5775,10 @@
           "areaName": "NHS Herefordshire and Worcestershire ICB - 18C",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000236",
-          "value": 19.6,
-          "formattedValue": "19.6 days",
+          "value": 22.2,
+          "formattedValue": "22.2 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.519861,
             "lat": 52.14058
@@ -6918,10 +6919,10 @@
           "areaName": "NHS Coventry and Warwickshire ICB - B2M3M",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000251",
-          "value": 13.2,
-          "formattedValue": "13.2 days",
+          "value": 13.1,
+          "formattedValue": "13.1 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.5676,
             "lat": 52.29787
@@ -8542,10 +8543,10 @@
           "areaName": "NHS Shropshire, Telford and Wrekin ICB - M2L0M",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000257",
-          "value": 85.1,
-          "formattedValue": "85.1 days",
+          "value": 82.9,
+          "formattedValue": "82.9 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.736687,
             "lat": 52.62212
@@ -9090,10 +9091,10 @@
           "areaName": "NHS Birmingham and Solihull ICB - 15E",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000258",
-          "value": 19.3,
-          "formattedValue": "19.3 days",
+          "value": 61.7,
+          "formattedValue": "61.7 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -1.813065,
             "lat": 52.48521
@@ -9586,10 +9587,10 @@
           "areaName": "NHS Black Country ICB - D2P2L",
           "localAuthorityName": "Sub Integrated Care Board",
           "localAuthorityCode": "E38000259",
-          "value": 54.1,
-          "formattedValue": "54.1 days",
+          "value": 46.4,
+          "formattedValue": "46.4 days",
           "valueLabel": "Therapy wait",
-          "sourceDate": "2026-07-31",
+          "sourceDate": "2026-09-30",
           "centroid": {
             "lon": -2.039663,
             "lat": 52.53043
