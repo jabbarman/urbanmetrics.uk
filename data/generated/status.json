@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:27:03.122Z",
+  "generatedAt": "2026-12-09T18:46:36.189Z",
   "layers": [
     {
       "id": "uc-in-work-rate",
@@ -55,7 +55,7 @@
       "id": "nhs-talking-therapies-wait-time",
       "title": "Talking Therapies Mean Wait",
       "status": "warning",
-      "dataProcessedAt": "2026-12-08T16:27:01.214Z",
+      "dataProcessedAt": "2026-12-09T18:46:34.112Z",
       "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
@@ -65,7 +65,7 @@
       "id": "nhs-talking-therapies-six-week-access",
       "title": "Talking Therapies Access Within 6 Weeks",
       "status": "warning",
-      "dataProcessedAt": "2026-12-08T16:27:03.105Z",
+      "dataProcessedAt": "2026-12-09T18:46:36.165Z",
       "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
@@ -75,7 +75,7 @@
       "id": "midlands-imd-2025",
       "title": "IMD 2025 Overall Deprivation",
       "status": "warning",
-      "dataProcessedAt": "2026-12-08T16:26:15.007Z",
+      "dataProcessedAt": "2026-12-09T18:45:41.377Z",
       "latestSourceDate": "2025-10-30",
       "updateFrequency": "IRREGULAR",
       "recordsFetched": 6421,
@@ -85,11 +85,11 @@
       "id": "midlands-fuel-poverty-2024",
       "title": "Households In Fuel Poverty",
       "status": "stale",
-      "dataProcessedAt": "2026-12-08T16:26:18.385Z",
+      "dataProcessedAt": "2026-12-09T18:45:44.406Z",
       "latestSourceDate": "2024-03-31",
       "updateFrequency": "ANNUAL",
       "recordsFetched": 6421,
-      "message": "Latest source period exceeded 450 days (982 days observed). Using validated cached Midlands LSOA boundaries and lookup: Request failed (403) for https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/68515293204e43ca8ab56fa13ae8a547/geojson?layers=0"
+      "message": "Latest source period exceeded 450 days (983 days observed). Using validated cached Midlands LSOA boundaries and lookup: Request failed (403) for https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/68515293204e43ca8ab56fa13ae8a547/geojson?layers=0"
     }
   ]
 }

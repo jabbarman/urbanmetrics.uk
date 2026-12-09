@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T16:27:01.214Z",
+  "generatedAt": "2026-12-09T18:46:34.113Z",
   "layer": {
     "id": "nhs-talking-therapies-wait-time",
     "title": "Talking Therapies Mean Wait",
@@ -58,10 +58,10 @@
       "licence": "Open Government Licence v3.0 unless stated otherwise by the publisher",
       "caveat": "This is a mean wait measure at Sub ICB geography, not a person-level guarantee. Local suppression and monthly operational variation can affect interpretation.",
       "fallbackWarning": "Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
-      "dataProcessedAt": "2026-12-08T16:27:01.214Z",
+      "dataProcessedAt": "2026-12-09T18:46:34.112Z",
       "recordsFetched": 11,
       "latestSourceDate": "2026-09-30",
-      "fetchedAt": "2026-12-08T16:27:01.214Z"
+      "fetchedAt": "2026-12-09T18:46:34.113Z"
     },
     "summary": {
       "min": 13.1,
