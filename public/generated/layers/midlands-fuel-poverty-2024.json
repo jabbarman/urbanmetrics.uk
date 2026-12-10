@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-09T18:45:44.406Z",
+  "generatedAt": "2026-12-10T20:41:42.927Z",
   "layer": {
     "id": "midlands-fuel-poverty-2024",
     "title": "Households In Fuel Poverty",
@@ -45,10 +45,10 @@
       "referenceGeographyId": "midlands-lsoa-2021",
       "licence": "Open Government Licence v3.0",
       "caveat": "Small-area estimates are modelled and should not be used to infer precise differences or trends.",
-      "dataProcessedAt": "2026-12-09T18:45:44.406Z",
+      "dataProcessedAt": "2026-12-10T20:41:42.927Z",
       "recordsFetched": 6421,
       "latestSourceDate": "2024-03-31",
-      "fetchedAt": "2026-12-09T18:45:44.406Z"
+      "fetchedAt": "2026-12-10T20:41:42.927Z"
     },
     "summary": {
       "min": 2.5179856115107913,
