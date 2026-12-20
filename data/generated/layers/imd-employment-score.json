@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T10:33:07.137Z",
+  "generatedAt": "2026-12-20T10:41:26.113Z",
   "layer": {
     "id": "imd-employment-score",
     "title": "IMD Employment Score",
@@ -48,7 +48,7 @@
       "updateFrequency": "IRREG",
       "recordsFetched": 192,
       "latestSourceDate": "2025",
-      "fetchedAt": "2026-12-19T10:33:07.137Z"
+      "fetchedAt": "2026-12-20T10:41:26.113Z"
     },
     "summary": {
       "min": 4.4,
