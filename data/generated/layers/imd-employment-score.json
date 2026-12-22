@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T12:47:38.352Z",
+  "generatedAt": "2026-12-22T12:30:53.876Z",
   "layer": {
     "id": "imd-employment-score",
     "title": "IMD Employment Score",
@@ -43,12 +43,12 @@
       "datasetApiUrl": "https://www.cityobservatory.birmingham.gov.uk/api/explore/v2.1/catalog/datasets/imd-employment-score-wmca-wards-2025",
       "licence": "Open Government Licence v3.0 via Birmingham City Observatory metadata",
       "caveat": "IMD is a relative deprivation measure. Higher values indicate stronger employment deprivation and should not be read as a direct unemployment rate.",
-      "datasetTitle": "IMD - Employment - score (%) - WMCA Wards (2025)",
+      "datasetTitle": "Employment deprivation score, IMD (%) - Wards - WMCA",
       "dataProcessedAt": "2026-04-20T10:22:49+00:00",
       "updateFrequency": "IRREG",
       "recordsFetched": 192,
       "latestSourceDate": "2025",
-      "fetchedAt": "2026-12-21T12:47:38.352Z"
+      "fetchedAt": "2026-12-22T12:30:53.876Z"
     },
     "summary": {
       "min": 4.4,
