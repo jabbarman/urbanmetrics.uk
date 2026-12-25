@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T12:13:54.731Z",
+  "generatedAt": "2026-12-25T12:00:35.959Z",
   "layer": {
     "id": "travel-to-work-bicycle-rate",
     "title": "Travel To Work By Bicycle",
@@ -48,7 +48,7 @@
       "updateFrequency": "DECENNIAL",
       "recordsFetched": 192,
       "latestSourceDate": "2021",
-      "fetchedAt": "2026-12-24T12:13:54.731Z"
+      "fetchedAt": "2026-12-25T12:00:35.959Z"
     },
     "summary": {
       "min": 0.4,
