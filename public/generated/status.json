@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T12:00:40.613Z",
+  "generatedAt": "2026-12-26T11:32:11.758Z",
   "layers": [
     {
       "id": "uc-in-work-rate",
@@ -55,7 +55,7 @@
       "id": "nhs-talking-therapies-wait-time",
       "title": "Talking Therapies Mean Wait",
       "status": "warning",
-      "dataProcessedAt": "2026-12-25T12:00:39.229Z",
+      "dataProcessedAt": "2026-12-26T11:32:09.661Z",
       "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
@@ -65,7 +65,7 @@
       "id": "nhs-talking-therapies-six-week-access",
       "title": "Talking Therapies Access Within 6 Weeks",
       "status": "warning",
-      "dataProcessedAt": "2026-12-25T12:00:40.595Z",
+      "dataProcessedAt": "2026-12-26T11:32:11.736Z",
       "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
@@ -75,7 +75,7 @@
       "id": "midlands-imd-2025",
       "title": "IMD 2025 Overall Deprivation",
       "status": "warning",
-      "dataProcessedAt": "2026-12-25T11:59:55.676Z",
+      "dataProcessedAt": "2026-12-26T11:31:30.904Z",
       "latestSourceDate": "2025-10-30",
       "updateFrequency": "IRREGULAR",
       "recordsFetched": 6421,
@@ -85,7 +85,7 @@
       "id": "midlands-fuel-poverty-2024",
       "title": "Households In Fuel Poverty",
       "status": "stale",
-      "dataProcessedAt": "2026-12-25T11:59:57.951Z",
+      "dataProcessedAt": "2026-12-26T11:31:33.592Z",
       "latestSourceDate": "2024-03-31",
       "updateFrequency": "ANNUAL",
       "recordsFetched": 6421,
