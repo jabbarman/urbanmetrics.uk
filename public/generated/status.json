@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:40:28.518Z",
+  "generatedAt": "2026-12-28T14:00:40.907Z",
   "layers": [
     {
       "id": "uc-in-work-rate",
@@ -19,7 +19,7 @@
       "latestSourceDate": "2025",
       "updateFrequency": "IRREG",
       "recordsFetched": 192,
-      "message": "Reference dataset; freshness tracked for visibility only."
+      "message": "Using the last successful artifact because refresh validation failed: imd-employment-score: no complete source period was found; latest observed period '2025' is incomplete."
     },
     {
       "id": "fuel-poverty-rate",
@@ -49,13 +49,13 @@
       "latestSourceDate": "2021",
       "updateFrequency": "DECENNIAL",
       "recordsFetched": 192,
-      "message": "Reference dataset; freshness tracked for visibility only."
+      "message": "Using the last successful artifact because refresh validation failed: travel-to-work-bicycle-rate: no complete source period was found; latest observed period '2021' is incomplete."
     },
     {
       "id": "nhs-talking-therapies-wait-time",
       "title": "Talking Therapies Mean Wait",
       "status": "warning",
-      "dataProcessedAt": "2026-12-27T11:40:26.871Z",
+      "dataProcessedAt": "2026-12-28T14:00:39.334Z",
       "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
@@ -65,7 +65,7 @@
       "id": "nhs-talking-therapies-six-week-access",
       "title": "Talking Therapies Access Within 6 Weeks",
       "status": "warning",
-      "dataProcessedAt": "2026-12-27T11:40:28.504Z",
+      "dataProcessedAt": "2026-12-28T14:00:40.896Z",
       "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
@@ -75,7 +75,7 @@
       "id": "midlands-imd-2025",
       "title": "IMD 2025 Overall Deprivation",
       "status": "warning",
-      "dataProcessedAt": "2026-12-27T11:39:42.810Z",
+      "dataProcessedAt": "2026-12-28T13:59:52.061Z",
       "latestSourceDate": "2025-10-30",
       "updateFrequency": "IRREGULAR",
       "recordsFetched": 6421,
@@ -85,11 +85,11 @@
       "id": "midlands-fuel-poverty-2024",
       "title": "Households In Fuel Poverty",
       "status": "stale",
-      "dataProcessedAt": "2026-12-27T11:39:45.108Z",
+      "dataProcessedAt": "2026-12-28T13:59:53.188Z",
       "latestSourceDate": "2024-03-31",
       "updateFrequency": "ANNUAL",
       "recordsFetched": 6421,
-      "message": "Latest source period exceeded 450 days (1000 days observed). Using validated cached Midlands LSOA boundaries and lookup: Request failed (403) for https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/68515293204e43ca8ab56fa13ae8a547/geojson?layers=0"
+      "message": "Latest source period exceeded 450 days (1002 days observed). Using validated cached Midlands LSOA boundaries and lookup: Request failed (403) for https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/68515293204e43ca8ab56fa13ae8a547/geojson?layers=0"
     }
   ]
 }
