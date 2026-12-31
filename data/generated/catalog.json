@@ -607,10 +607,10 @@
       "licence": "Open Government Licence v3.0 unless stated otherwise by the publisher",
       "caveat": "This is a mean wait measure at Sub ICB geography, not a person-level guarantee. Local suppression and monthly operational variation can affect interpretation.",
       "fallbackWarning": "Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
-      "dataProcessedAt": "2026-12-30T12:39:44.932Z",
+      "dataProcessedAt": "2026-12-31T12:57:04.584Z",
       "recordsFetched": 11,
       "latestSourceDate": "2026-09-30",
-      "fetchedAt": "2026-12-30T12:39:44.944Z"
+      "fetchedAt": "2026-12-31T12:57:04.593Z"
     },
     "summary": {
       "min": 13.1,
@@ -730,10 +730,10 @@
       "licence": "Open Government Licence v3.0 unless stated otherwise by the publisher",
       "caveat": "This percentage is based on referrals completing a course of treatment in the month. It is a service-access performance indicator, not a population coverage rate.",
       "fallbackWarning": "Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors",
-      "dataProcessedAt": "2026-12-30T12:39:46.958Z",
+      "dataProcessedAt": "2026-12-31T12:57:05.926Z",
       "recordsFetched": 11,
       "latestSourceDate": "2026-09-30",
-      "fetchedAt": "2026-12-30T12:39:46.959Z"
+      "fetchedAt": "2026-12-31T12:57:05.927Z"
     },
     "summary": {
       "min": 28,
@@ -839,10 +839,10 @@
       "referenceGeographyId": "midlands-lsoa-2021",
       "licence": "Open Government Licence v3.0",
       "caveat": "Deciles are relative to England.",
-      "dataProcessedAt": "2026-12-30T12:39:10.273Z",
+      "dataProcessedAt": "2026-12-31T12:56:28.192Z",
       "recordsFetched": 6421,
       "latestSourceDate": "2025-10-30",
-      "fetchedAt": "2026-12-30T12:39:10.273Z"
+      "fetchedAt": "2026-12-31T12:56:28.192Z"
     },
     "summary": {
       "min": 1,
@@ -951,10 +951,10 @@
       "referenceGeographyId": "midlands-lsoa-2021",
       "licence": "Open Government Licence v3.0",
       "caveat": "Small-area estimates are modelled and should not be used to infer precise differences or trends.",
-      "dataProcessedAt": "2026-12-30T12:39:11.796Z",
+      "dataProcessedAt": "2026-12-31T12:56:30.023Z",
       "recordsFetched": 6421,
       "latestSourceDate": "2024-03-31",
-      "fetchedAt": "2026-12-30T12:39:11.796Z"
+      "fetchedAt": "2026-12-31T12:56:30.023Z"
     },
     "summary": {
       "min": 2.5179856115107913,
