@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:57:05.945Z",
+  "generatedAt": "2027-01-01T13:30:08.342Z",
   "layers": [
     {
       "id": "uc-in-work-rate",
@@ -55,27 +55,27 @@
       "id": "nhs-talking-therapies-wait-time",
       "title": "Talking Therapies Mean Wait",
       "status": "stale",
-      "dataProcessedAt": "2026-12-31T12:57:04.584Z",
+      "dataProcessedAt": "2027-01-01T13:30:06.115Z",
       "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
-      "message": "Latest source period exceeded 90 days (92 days observed). Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors"
+      "message": "Latest source period exceeded 90 days (93 days observed). Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors"
     },
     {
       "id": "nhs-talking-therapies-six-week-access",
       "title": "Talking Therapies Access Within 6 Weeks",
       "status": "stale",
-      "dataProcessedAt": "2026-12-31T12:57:05.926Z",
+      "dataProcessedAt": "2027-01-01T13:30:08.314Z",
       "latestSourceDate": "2026-09-30",
       "updateFrequency": "MONTHLY",
       "recordsFetched": 11,
-      "message": "Latest source period exceeded 90 days (92 days observed). Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors"
+      "message": "Latest source period exceeded 90 days (93 days observed). Automatic NHS release discovery was blocked; using the pinned official CSV. Request failed (403) for https://digital.nhs.uk/data-and-information/publications/statistical/nhs-talking-therapies-monthly-statistics-including-employment-advisors"
     },
     {
       "id": "midlands-imd-2025",
       "title": "IMD 2025 Overall Deprivation",
       "status": "warning",
-      "dataProcessedAt": "2026-12-31T12:56:28.192Z",
+      "dataProcessedAt": "2027-01-01T13:29:19.247Z",
       "latestSourceDate": "2025-10-30",
       "updateFrequency": "IRREGULAR",
       "recordsFetched": 6421,
@@ -85,11 +85,11 @@
       "id": "midlands-fuel-poverty-2024",
       "title": "Households In Fuel Poverty",
       "status": "stale",
-      "dataProcessedAt": "2026-12-31T12:56:30.023Z",
+      "dataProcessedAt": "2027-01-01T13:29:22.469Z",
       "latestSourceDate": "2024-03-31",
       "updateFrequency": "ANNUAL",
       "recordsFetched": 6421,
-      "message": "Latest source period exceeded 450 days (1005 days observed). Using validated cached Midlands LSOA boundaries and lookup: Request failed (403) for https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/68515293204e43ca8ab56fa13ae8a547/geojson?layers=0"
+      "message": "Latest source period exceeded 450 days (1006 days observed). Using validated cached Midlands LSOA boundaries and lookup: Request failed (403) for https://open-geography-portalx-ons.hub.arcgis.com/api/download/v1/items/68515293204e43ca8ab56fa13ae8a547/geojson?layers=0"
     }
   ]
 }
