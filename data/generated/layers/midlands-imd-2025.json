@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T13:29:19.247Z",
+  "generatedAt": "2027-01-02T12:00:24.790Z",
   "layer": {
     "id": "midlands-imd-2025",
     "title": "IMD 2025 Overall Deprivation",
@@ -44,10 +44,10 @@
       "referenceGeographyId": "midlands-lsoa-2021",
       "licence": "Open Government Licence v3.0",
       "caveat": "Deciles are relative to England.",
-      "dataProcessedAt": "2027-01-01T13:29:19.247Z",
+      "dataProcessedAt": "2027-01-02T12:00:24.790Z",
       "recordsFetched": 6421,
       "latestSourceDate": "2025-10-30",
-      "fetchedAt": "2027-01-01T13:29:19.247Z"
+      "fetchedAt": "2027-01-02T12:00:24.790Z"
     },
     "summary": {
       "min": 1,
